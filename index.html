@@ -77,11 +77,12 @@ th{color:var(--mut);font-weight:500}td.n,th.n{text-align:right}
     </div>
     <div class="scroll"><table id="tbl"></table></div>
   </div>
-  <div class="sub">Data tersimpan di browser perangkat ini. Pakai Backup secara berkala supaya aman.</div>
+  <div class="sub" id="sync">Data tersimpan di browser perangkat ini. Pakai Backup secara berkala supaya aman.</div>
 </div>
 
 <script>
 const KEY='sneakerhub_sales_v1';
+const SHEET_URL='https://script.google.com/macros/s/AKfycbyWCxcGKmvrojN3EHonPCkrz9IB6PV3qs7UgjLIInZa0IWiocg3uJLdvdLoCCZpmxEB/exec';
 let data=[],editId=null,store=null;
 try{store=window.localStorage;const r=store.getItem(KEY);if(r)data=JSON.parse(r)||[]}catch(e){store=null}
 const $=id=>document.getElementById(id);
@@ -89,7 +90,10 @@ const rp=n=>(n<0?'-':'')+'Rp '+Math.abs(Math.round(n)).toLocaleString('id-ID');
 const num=s=>parseInt(String(s).replace(/\D/g,''))||0;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function save(){try{store&&store.setItem(KEY,JSON.stringify(data))}catch(e){}}
+function save(){try{store&&store.setItem(KEY,JSON.stringify(data))}catch(e){}push()}
+function setSync(t){const el=$('sync');if(el)el.textContent=t}
+function push(){if(!SHEET_URL)return;setSync('Menyimpan ke Google Sheets…');fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(()=>setSync('Tersimpan di Google Sheets ✓')).catch(()=>setSync('Gagal sinkron ke Google Sheets, data tetap aman di browser ini.'))}
+function pull(){if(!SHEET_URL)return;setSync('Mengambil data dari Google Sheets…');fetch(SHEET_URL).then(r=>r.json()).then(d=>{if(Array.isArray(d)&&d.length){data=d;try{store&&store.setItem(KEY,JSON.stringify(data))}catch(e){}render();setSync('Terhubung ke Google Sheets ✓')}else{push()}}).catch(()=>setSync('Gagal mengambil data dari Google Sheets.'))}
 function fmtInput(e){const v=num(e.target.value);e.target.value=v?v.toLocaleString('id-ID'):'';preview()}
 function preview(){const p=num($('jual').value)-num($('modal').value);$('prev').innerHTML='Profit transaksi ini: <b class="'+(p<0?'neg':'pos')+'">'+rp(p)+'</b>'}
 $('jual').oninput=fmtInput;$('modal').oninput=fmtInput;
@@ -151,6 +155,7 @@ $('res').onclick=()=>{
   box.appendChild(b);document.querySelector('.wrap').insertBefore(box,document.querySelector('.wrap').children[2]);
 };
 render();
+pull();
 </script>
 </body>
 </html>

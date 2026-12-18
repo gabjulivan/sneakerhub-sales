@@ -17,15 +17,16 @@ body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-app
 h1{font-size:20px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 12px}
 .sub{color:var(--mut);font-size:13px;margin-bottom:16px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .full{grid-column:1/-1}
 label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
-input{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+input{width:100%;min-width:0;max-width:100%;min-height:44px;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;-webkit-appearance:none;appearance:none;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}
 button{padding:10px 16px;border:0;border-radius:8px;background:var(--ac);color:var(--acx);font:inherit;cursor:pointer}
 button.sec{background:transparent;color:var(--tx);border:1px solid var(--bd)}
 button.x{padding:4px 8px;background:transparent;color:var(--neg);border:1px solid var(--bd)}
 .prev{font-size:13px;color:var(--mut);margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .stat{border:1px solid var(--bd);border-radius:10px;padding:12px}
 .stat span{font-size:12px;color:var(--mut)}.stat b{display:block;font-size:18px;margin-top:2px}
 .stat.big{grid-column:1/-1;background:var(--ac);color:var(--acx)}.stat.big span{color:inherit;opacity:.7}.stat.big b{font-size:26px}
